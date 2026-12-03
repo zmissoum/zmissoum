@@ -91,8 +91,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 .plan .lbl { fill: var(--ink); font-family: var(--mono); font-size: 11.5px; font-weight: 500; }
 .plan .sys { fill: var(--ink-2); font-family: var(--mono); font-size: 9px; }
 .plan .link { fill: none; stroke: var(--plan-line); stroke-width: 1.3; stroke-dasharray: 100; stroke-dashoffset: 0; }
-.plan .core-box { fill: color-mix(in srgb, var(--accent) 22%, var(--surface)); stroke: var(--ink); stroke-width: 1.6; }
-.plan .core-t { fill: var(--ink); font-family: var(--font); font-weight: 700; font-size: 15px; }
+.plan .core-box { fill: color-mix(in srgb, var(--accent) 22%, var(--surface)); stroke: var(--ink); stroke-width: 1.4; }
+.plan .dot { fill: var(--plan-line); }
+.plan .crm-frame { fill: var(--surface); stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.plan .core-t { fill: var(--ink); font-family: var(--font); font-weight: 700; font-size: 13px; }
 .plan .tip { fill: var(--plan-line); }
 .plan .row:hover .box, .plan .row.on .box { stroke: var(--ink); stroke-width: 1.6; fill: color-mix(in srgb, var(--accent) 28%, var(--surface)); }
 .plan .row:hover .link, .plan .row.on .link { stroke: var(--ink); stroke-width: 1.8; }
@@ -235,24 +237,24 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 PLAN_ROWS = dict(
     title="Le CRM dans son SI", sub="migration, interfaces, données, agents",
-    center=("Dynamics 365", "Dataverse", "Sales · Service"), center4="Entra ID · ALM",
-    left=[("Salesforce", "migration multi-orgs"), ("SAP", "flux Talend · AWS"), ("Eptica (Odigo)", "reprise de l'historique")],
-    right=[("Teams", "agent Copilot Studio"), ("Robot RPA", "API Dataverse"), ("Synapse · Power BI", "Synapse Link")],
+    frame="CRM", mig="migration",
+    left=[("ERP", "SAP, commandes"), ("ETL · intégration", "Talend, DataStage"), ("Historiques", "outils à retirer")],
+    right=[("Agents IA", "Copilot Studio, Teams"), ("RPA · services", "robots, web services"), ("Data · BI", "data lake, Power BI")],
 )
 PLAN_ROWS_EN = dict(
     title="The CRM in its landscape", sub="migration, interfaces, data, agents",
-    center=("Dynamics 365", "Dataverse", "Sales · Service"), center4="Entra ID · ALM",
-    left=[("Salesforce", "multi-org migration"), ("SAP", "Talend flows · AWS"), ("Eptica (Odigo)", "history migration")],
-    right=[("Teams", "Copilot Studio agent"), ("RPA bot", "Dataverse API"), ("Synapse · Power BI", "Synapse Link")],
+    frame="CRM", mig="migration",
+    left=[("ERP", "SAP, orders"), ("ETL · integration", "Talend, DataStage"), ("Legacy data", "tools to retire")],
+    right=[("AI agents", "Copilot Studio, Teams"), ("RPA · services", "bots, web services"), ("Data · BI", "data lake, Power BI")],
 )
 
 DOWNLOAD = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3-3M8 10 5 7M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 
 def plan(t, d):
-    W, NW, NH = 520, 150, 44
+    W, NW, NH = 520, 146, 44
     LX, RX = 24, W - 24 - NW
-    CX, CW, CY, CH = 194, 132, 160, 120
+    FX, FW, FY, FH = 204, 112, 96, 248
     ys = [84, 196, 308]
     out = [f'<svg class="plan draw" viewBox="0 0 {W} 430" role="img" aria-labelledby="plan-title plan-desc">',
            f'<title id="plan-title">{t["plan_title"]}</title><desc id="plan-desc">{t["plan_desc"]}</desc>',
@@ -260,35 +262,31 @@ def plan(t, d):
            '<marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="tip" d="M0 0 L8 4 L0 8 z"/></marker></defs>',
            f'<rect class="grid-rect" x="0" y="0" width="{W}" height="430"/><rect class="frame" x="8" y="8" width="504" height="414"/>',
            f'<text class="hdr" x="24" y="44">{d["title"]}</text><text class="hdr-sub" x="24" y="60">{d["sub"]}</text>']
-    ccy = CY + CH / 2
-    targets = [CY + 22, ccy, CY + CH - 22]
+    targets = [FY + 40, FY + FH / 2, FY + FH - 40]
     i = 0
     for side, nodes in (("l", d["left"]), ("r", d["right"])):
         for k, (name, sub) in enumerate(nodes):
             x = LX if side == "l" else RX
             y = ys[k]
             ny = y + NH / 2
-            if side == "l":
-                x0, x1 = x + NW, CX
-            else:
-                x0, x1 = x, CX + CW
+            x0, x1 = (x + NW, FX) if side == "l" else (x, FX + FW)
             mx = (x0 + x1) / 2
-            ty = targets[k]
-            path = f"M{x0} {ny} C{mx} {ny} {mx} {ty} {x1} {ty}"
-            outward = side == "r" and k == 2
-            marker = 'marker-start="url(#tip)"' if outward else 'marker-end="url(#tip)"'
-            if side == "r" and k == 0:
-                marker = 'marker-start="url(#tip)" marker-end="url(#tip)"'
-            out.append(f'<g class="row" style="--i:{i}"><path class="link" pathLength="100" d="{path}" {marker}/>'
+            path = f"M{x0} {ny} C{mx} {ny} {mx} {targets[k]} {x1} {targets[k]}"
+            out.append(f'<g class="row" style="--i:{i}"><path class="link" pathLength="100" d="{path}" /><circle class="dot" cx="{x0}" cy="{ny}" r="3"/><circle class="dot" cx="{x1}" cy="{targets[k]}" r="3"/>'
                        f'<rect class="box" x="{x}" y="{y}" width="{NW}" height="{NH}" rx="3"/>'
                        f'<text class="lbl" x="{x + 10}" y="{y + 19}">{name}</text><text class="sys" x="{x + 10}" y="{y + 34}">{sub}</text></g>')
             i += 1
-    c1, c2, c3 = d["center"]
-    out.append(f'<g class="core"><rect class="box core-box" x="{CX}" y="{CY}" width="{CW}" height="{CH}" rx="4"/>'
-               f'<text class="core-t" x="{CX + CW / 2}" y="{CY + 42}" text-anchor="middle">{c1}</text>'
-               f'<text class="sys" x="{CX + CW / 2}" y="{CY + 60}" text-anchor="middle">{c2}</text>'
-               f'<text class="sys" x="{CX + CW / 2}" y="{CY + 76}" text-anchor="middle">{c3}</text>'
-               f'<text class="sys" x="{CX + CW / 2}" y="{CY + 92}" text-anchor="middle">{d["center4"]}</text></g>')
+    bx, bw, bh = FX + 10, FW - 20, 52
+    y1, y2 = FY + 34, FY + FH - 34 - bh
+    cx = FX + FW / 2
+    out.append(f'<g class="core"><rect class="crm-frame" x="{FX}" y="{FY}" width="{FW}" height="{FH}" rx="6"/>'
+               f'<text class="sys" x="{FX + 10}" y="{FY + 18}">{d["frame"]}</text>'
+               f'<rect class="box core-box" x="{bx}" y="{y1}" width="{bw}" height="{bh}" rx="4"/>'
+               f'<text class="core-t" x="{cx}" y="{y1 + 31}" text-anchor="middle">Salesforce</text>'
+               f'<rect class="box core-box" x="{bx}" y="{y2}" width="{bw}" height="{bh}" rx="4"/>'
+               f'<text class="core-t" x="{cx}" y="{y2 + 31}" text-anchor="middle">Dynamics 365</text>'
+               f'<path class="link mig" pathLength="100" d="M{cx} {y1 + bh + 4} V{y2 - 4}" marker-start="url(#tip)" marker-end="url(#tip)"/>'
+               f'<text class="sys" transform="translate({cx + 13} {(y1 + bh + y2) / 2}) rotate(-90)" text-anchor="middle">{d["mig"]}</text></g>')
     out.append('<line x1="24" y1="388" x2="496" y2="388" stroke="var(--plan-line)" stroke-width="1" opacity=".5"/>'
                f'<text class="tb-strong" x="24" y="406">PLAN CRM · SI</text><text class="tb" x="140" y="406">{t["plan_rev"]}</text>'
                f'<text class="tb" x="316" y="406">{t["plan_by"]}</text><text class="tb" x="24" y="418">{t["plan_foot"]}</text></svg>')
