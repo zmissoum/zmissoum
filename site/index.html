@@ -152,6 +152,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
 .prod { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; padding-block: 24px; border-top: 1px solid var(--line); align-content: start; }
 .prod .name { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+.prod .name { display: flex; align-items: center; gap: 12px; }
+.prod .name img { width: 36px; height: 36px; border-radius: 8px; flex: none; }
 .prod .name a { text-decoration: none; }
 .prod .name a:hover { text-decoration: underline; }
 .prod .st { font-size: .9rem; color: var(--ink-2); white-space: nowrap; padding-top: 6px; }
@@ -378,9 +380,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <article class="tl now">
         <time datetime="2026-01">2026 – aujourd'hui</time>
         <div>
-          <h3>Architecte CRM Dynamics 365</h3>
+          <h3>Architecte CRM &amp; Data, Salesforce et Dynamics 365</h3>
           <div class="org">TotalEnergies, freelance</div>
-          <p>Run post-migration et évolutions du CRM. Agent CRM vocal Copilot Studio déployé dans Teams, migration Eptica (solution Odigo) vers Dynamics 365 Customer Service, analyses d'impact de migrations SAP, contrats d'interface API et RPA, flux Talend et monitoring AWS, revue CSA Microsoft.</p>
+          <p>Migration de données et vision d'ensemble des interfaces du CRM : migration Eptica (solution Odigo) vers Dynamics 365 Customer Service, analyses d'impact de migrations SAP, contrats d'interface API et RPA, flux Talend et monitoring AWS. Run et évolutions du CRM après la bascule, agent CRM vocal Copilot Studio déployé dans Teams, revue CSA Microsoft.</p>
         </div>
       </article>
       <article class="tl">
@@ -443,37 +445,37 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     </div>
     <div class="products">
       <article class="prod">
-        <div class="name"><a href="https://github.com/zmissoum/colvio">Colvio</a></div>
+        <div class="name"><img src="img/colvio.svg" alt="" width="36" height="36"><a href="https://github.com/zmissoum/colvio">Colvio</a></div>
         <div class="st live">Open source, Chrome Web Store</div>
         <p>Extension Chrome pour Dynamics 365 et Dataverse : 24 modules pour explorer, requêter en SQL, FetchXML ou OData, charger, auditer et administrer un environnement, sans configuration : Health check, sécurité par colonne, lecture des règles métier, Web Resources, Script Console. Aucune donnée ne quitte le navigateur.</p>
         <div class="for"><i class="d"></i>Dynamics 365</div>
       </article>
       <article class="prod">
-        <div class="name"><a href="https://zeyleno.com">Zeyleno</a></div>
+        <div class="name"><img src="img/zeyleno.svg" alt="" width="36" height="36"><a href="https://zeyleno.com">Zeyleno</a></div>
         <div class="st live">En production, pré-lancement</div>
         <p>Audit et nettoyage d'orgs Salesforce : score de santé sur cinq axes, audits ciblés (sécurité, code, automatisations, licences, données), livrables en trois langues, nettoyage avec simulation et sauvegarde. Migration vers Dynamics 365 en validation.</p>
         <div class="for"><i class="sf"></i><i class="d"></i>Salesforce, vers Dynamics 365</div>
       </article>
       <article class="prod">
-        <div class="name"><a href="https://cerulio.io">Cerulio</a></div>
+        <div class="name"><img src="img/cerulio.svg" alt="" width="36" height="36"><a href="https://cerulio.io">Cerulio</a></div>
         <div class="st live">En production, pré-lancement</div>
         <p>Audit et nettoyage d'environnements Dynamics 365 : 58 éléments audités, score sur douze dimensions, santé opérationnelle alignée sur le Health Check Microsoft, nettoyage en quinze catégories avec sauvegarde et restauration. Migration accompagnée vers Salesforce en validation.</p>
         <div class="for"><i class="d"></i><i class="sf"></i>Dynamics 365, vers Salesforce</div>
       </article>
       <article class="prod">
-        <div class="name">Epitropa</div>
+        <div class="name"><img src="img/epitropa.svg" alt="" width="36" height="36">Epitropa</div>
         <div class="st">Prototype, en reprise</div>
         <p>La délégation d'administration de Salesforce, pour Dynamics 365 : un délégué affecte licences, accès, business unit et rôles aux utilisateurs de son seul périmètre. Custom APIs C#, Microsoft Graph, application model-driven.</p>
         <div class="for"><i class="d"></i>Dynamics 365</div>
       </article>
       <article class="prod">
-        <div class="name">AgentWright</div>
+        <div class="name"><img src="img/agentwright.svg" alt="" width="36" height="36">AgentWright</div>
         <div class="st">Testé en studio</div>
         <p>Agent Copilot Studio qui conduit la spécification d'agents CRM sur Dynamics 365 : entretiens guidés, base de connaissances des tables standard, jeux d'évaluation prêts à importer.</p>
         <div class="for"><i class="d"></i>Copilot Studio</div>
       </article>
       <article class="prod">
-        <div class="name"><a href="https://github.com/zmissoum/schelio">Schelio</a></div>
+        <div class="name"><img src="img/schelio.png" alt="" width="36" height="36"><a href="https://github.com/zmissoum/schelio">Schelio</a></div>
         <div class="st">Open source</div>
         <p>ERD interactif pour Salesforce : schéma du modèle de données, analyse d'impact des champs, exports Mermaid, PlantUML et PDF de spécification technique.</p>
         <div class="for"><i class="sf"></i>Salesforce</div>
