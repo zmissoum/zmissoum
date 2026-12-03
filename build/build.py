@@ -504,7 +504,7 @@ def page(t, rows):
 
 <footer class="foot" id="mentions">
   <div class="wrap">
-    <div class="row"><span><img src="/favicon.svg" alt="" width="18" height="18">{t["foot_left"]}</span><span>{t["foot_right"]}</span></div>
+    <div class="row"><span><img src="/img/zkloud.svg" alt="ZKLOUD" width="18" height="18">{t["foot_left"]}</span><span>{t["foot_right"]}</span></div>
     <details><summary>{t["legal_sum"]}</summary><div class="legal">{legal}</div></details>
   </div>
 </footer>
