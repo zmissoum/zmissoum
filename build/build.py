@@ -88,15 +88,17 @@ ul { margin: 0; padding: 0; list-style: none; }
 .plan .tb { fill: var(--ink-2); font-family: var(--mono); font-size: 9.5px; }
 .plan .tb-strong { fill: var(--ink); font-family: var(--mono); font-size: 9.5px; font-weight: 500; }
 .plan .box { fill: var(--surface); stroke: var(--plan-line); stroke-width: 1; }
-.plan .lbl { fill: var(--ink); font-family: var(--mono); font-size: 12px; }
+.plan .lbl { fill: var(--ink); font-family: var(--mono); font-size: 11.5px; font-weight: 500; }
 .plan .sys { fill: var(--ink-2); font-family: var(--mono); font-size: 9px; }
-.plan .link { fill: none; stroke: var(--plan-line); stroke-width: 1.2; stroke-dasharray: 130; stroke-dashoffset: 0; }
+.plan .link { fill: none; stroke: var(--plan-line); stroke-width: 1.3; stroke-dasharray: 100; stroke-dashoffset: 0; }
+.plan .core-box { fill: color-mix(in srgb, var(--accent) 22%, var(--surface)); stroke: var(--ink); stroke-width: 1.6; }
+.plan .core-t { fill: var(--ink); font-family: var(--font); font-weight: 700; font-size: 15px; }
 .plan .tip { fill: var(--plan-line); }
 .plan .row:hover .box, .plan .row.on .box { stroke: var(--ink); stroke-width: 1.6; fill: color-mix(in srgb, var(--accent) 28%, var(--surface)); }
 .plan .row:hover .link, .plan .row.on .link { stroke: var(--ink); stroke-width: 1.8; }
 .plan .row:hover .tip, .plan .row.on .tip { fill: var(--ink); }
 .plan.draw .link { animation: draw 1.1s cubic-bezier(.4,0,.2,1) both; animation-delay: calc(var(--i) * 90ms + 250ms); }
-@keyframes draw { from { stroke-dashoffset: 130; } to { stroke-dashoffset: 0; } }
+@keyframes draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .plan.draw .link { animation: none; } }
 
 /* Sections */
@@ -231,44 +233,62 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 """
 
-PLAN_ROWS = [
-    ("Account", "Salesforce", "account"),
-    ("Opportunity", "Salesforce", "opportunity"),
-    ("Case", "Salesforce", "incident"),
-    ("Apex Trigger", "Salesforce", "plugin C#"),
-    ("Client · Article", "SAP via Talend", "account · product"),
-    ("E-mails XML · EML", "Eptica", "email · incident"),
-    ("Compte rendu dicté", "Agent Copilot · Teams", "appointment"),
-    ("Commande · e-mail", "Robot RPA", "commande"),
-]
-PLAN_ROWS_EN = [
-    ("Account", "Salesforce", "account"),
-    ("Opportunity", "Salesforce", "opportunity"),
-    ("Case", "Salesforce", "incident"),
-    ("Apex Trigger", "Salesforce", "plugin C#"),
-    ("Customer · Item", "SAP via Talend", "account · product"),
-    ("XML · EML emails", "Eptica", "email · incident"),
-    ("Dictated report", "Copilot agent · Teams", "appointment"),
-    ("Order · email", "RPA bot", "order"),
-]
+PLAN_ROWS = dict(
+    title="Le CRM dans son SI", sub="migration, interfaces, données, agents",
+    center=("Dynamics 365", "Dataverse", "Sales · Service"), center4="Entra ID · ALM",
+    left=[("Salesforce", "migration multi-orgs"), ("SAP", "flux Talend · AWS"), ("Eptica (Odigo)", "reprise de l'historique")],
+    right=[("Teams", "agent Copilot Studio"), ("Robot RPA", "API Dataverse"), ("Synapse · Power BI", "Synapse Link")],
+)
+PLAN_ROWS_EN = dict(
+    title="The CRM in its landscape", sub="migration, interfaces, data, agents",
+    center=("Dynamics 365", "Dataverse", "Sales · Service"), center4="Entra ID · ALM",
+    left=[("Salesforce", "multi-org migration"), ("SAP", "Talend flows · AWS"), ("Eptica (Odigo)", "history migration")],
+    right=[("Teams", "Copilot Studio agent"), ("RPA bot", "Dataverse API"), ("Synapse · Power BI", "Synapse Link")],
+)
 
 DOWNLOAD = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3-3M8 10 5 7M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 
-def plan(t, rows):
-    out = [f'<svg class="plan draw" viewBox="0 0 520 430" role="img" aria-labelledby="plan-title plan-desc">',
+def plan(t, d):
+    W, NW, NH = 520, 150, 44
+    LX, RX = 24, W - 24 - NW
+    CX, CW, CY, CH = 194, 132, 160, 120
+    ys = [84, 196, 308]
+    out = [f'<svg class="plan draw" viewBox="0 0 {W} 430" role="img" aria-labelledby="plan-title plan-desc">',
            f'<title id="plan-title">{t["plan_title"]}</title><desc id="plan-desc">{t["plan_desc"]}</desc>',
            '<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="var(--plan-grid)"/></pattern>',
-           '<marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="tip" d="M0 0 L8 4 L0 8 z"/></marker></defs>',
-           '<rect class="grid-rect" x="0" y="0" width="520" height="430"/><rect class="frame" x="8" y="8" width="504" height="414"/>',
-           f'<text class="hdr" x="24" y="44">{t["plan_src"]}</text><text class="hdr-sub" x="24" y="60">{t["plan_src_sub"]}</text>',
-           f'<text class="hdr" x="316" y="44">{t["plan_dst"]}</text><text class="hdr-sub" x="316" y="60">{t["plan_dst_sub"]}</text>']
-    for i, (src, sysname, dst) in enumerate(rows):
-        y = 76 + i * 38
-        out.append(f'<g class="row" style="--i:{i}"><rect class="box" x="24" y="{y}" width="180" height="30" rx="2"/>'
-                   f'<text class="lbl" x="32" y="{y + 13}">{src}</text><text class="sys" x="32" y="{y + 25}">{sysname}</text>'
-                   f'<path class="link" d="M204 {y + 15} H312" marker-end="url(#tip)"/>'
-                   f'<rect class="box" x="316" y="{y}" width="180" height="30" rx="2"/><text class="lbl" x="324" y="{y + 19}">{dst}</text></g>')
+           '<marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="tip" d="M0 0 L8 4 L0 8 z"/></marker></defs>',
+           f'<rect class="grid-rect" x="0" y="0" width="{W}" height="430"/><rect class="frame" x="8" y="8" width="504" height="414"/>',
+           f'<text class="hdr" x="24" y="44">{d["title"]}</text><text class="hdr-sub" x="24" y="60">{d["sub"]}</text>']
+    ccy = CY + CH / 2
+    targets = [CY + 22, ccy, CY + CH - 22]
+    i = 0
+    for side, nodes in (("l", d["left"]), ("r", d["right"])):
+        for k, (name, sub) in enumerate(nodes):
+            x = LX if side == "l" else RX
+            y = ys[k]
+            ny = y + NH / 2
+            if side == "l":
+                x0, x1 = x + NW, CX
+            else:
+                x0, x1 = x, CX + CW
+            mx = (x0 + x1) / 2
+            ty = targets[k]
+            path = f"M{x0} {ny} C{mx} {ny} {mx} {ty} {x1} {ty}"
+            outward = side == "r" and k == 2
+            marker = 'marker-start="url(#tip)"' if outward else 'marker-end="url(#tip)"'
+            if side == "r" and k == 0:
+                marker = 'marker-start="url(#tip)" marker-end="url(#tip)"'
+            out.append(f'<g class="row" style="--i:{i}"><path class="link" pathLength="100" d="{path}" {marker}/>'
+                       f'<rect class="box" x="{x}" y="{y}" width="{NW}" height="{NH}" rx="3"/>'
+                       f'<text class="lbl" x="{x + 10}" y="{y + 19}">{name}</text><text class="sys" x="{x + 10}" y="{y + 34}">{sub}</text></g>')
+            i += 1
+    c1, c2, c3 = d["center"]
+    out.append(f'<g class="core"><rect class="box core-box" x="{CX}" y="{CY}" width="{CW}" height="{CH}" rx="4"/>'
+               f'<text class="core-t" x="{CX + CW / 2}" y="{CY + 42}" text-anchor="middle">{c1}</text>'
+               f'<text class="sys" x="{CX + CW / 2}" y="{CY + 60}" text-anchor="middle">{c2}</text>'
+               f'<text class="sys" x="{CX + CW / 2}" y="{CY + 76}" text-anchor="middle">{c3}</text>'
+               f'<text class="sys" x="{CX + CW / 2}" y="{CY + 92}" text-anchor="middle">{d["center4"]}</text></g>')
     out.append('<line x1="24" y1="388" x2="496" y2="388" stroke="var(--plan-line)" stroke-width="1" opacity=".5"/>'
                f'<text class="tb-strong" x="24" y="406">PLAN CRM · SI</text><text class="tb" x="140" y="406">{t["plan_rev"]}</text>'
                f'<text class="tb" x="316" y="406">{t["plan_by"]}</text><text class="tb" x="24" y="418">{t["plan_foot"]}</text></svg>')

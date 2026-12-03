@@ -100,15 +100,17 @@ ul { margin: 0; padding: 0; list-style: none; }
 .plan .tb { fill: var(--ink-2); font-family: var(--mono); font-size: 9.5px; }
 .plan .tb-strong { fill: var(--ink); font-family: var(--mono); font-size: 9.5px; font-weight: 500; }
 .plan .box { fill: var(--surface); stroke: var(--plan-line); stroke-width: 1; }
-.plan .lbl { fill: var(--ink); font-family: var(--mono); font-size: 12px; }
+.plan .lbl { fill: var(--ink); font-family: var(--mono); font-size: 11.5px; font-weight: 500; }
 .plan .sys { fill: var(--ink-2); font-family: var(--mono); font-size: 9px; }
-.plan .link { fill: none; stroke: var(--plan-line); stroke-width: 1.2; stroke-dasharray: 130; stroke-dashoffset: 0; }
+.plan .link { fill: none; stroke: var(--plan-line); stroke-width: 1.3; stroke-dasharray: 100; stroke-dashoffset: 0; }
+.plan .core-box { fill: color-mix(in srgb, var(--accent) 22%, var(--surface)); stroke: var(--ink); stroke-width: 1.6; }
+.plan .core-t { fill: var(--ink); font-family: var(--font); font-weight: 700; font-size: 15px; }
 .plan .tip { fill: var(--plan-line); }
 .plan .row:hover .box, .plan .row.on .box { stroke: var(--ink); stroke-width: 1.6; fill: color-mix(in srgb, var(--accent) 28%, var(--surface)); }
 .plan .row:hover .link, .plan .row.on .link { stroke: var(--ink); stroke-width: 1.8; }
 .plan .row:hover .tip, .plan .row.on .tip { fill: var(--ink); }
 .plan.draw .link { animation: draw 1.1s cubic-bezier(.4,0,.2,1) both; animation-delay: calc(var(--i) * 90ms + 250ms); }
-@keyframes draw { from { stroke-dashoffset: 130; } to { stroke-dashoffset: 0; } }
+@keyframes draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .plan.draw .link { animation: none; } }
 
 /* Sections */
@@ -270,20 +272,18 @@ ul { margin: 0; padding: 0; list-style: none; }
     </div>
     <div class="sheet">
 <svg class="plan draw" viewBox="0 0 520 430" role="img" aria-labelledby="plan-title plan-desc">
-<title id="plan-title">Plan du CRM dans son SI</title><desc id="plan-desc">Huit correspondances entre les sources (Salesforce, SAP, Eptica, un agent Copilot dans Teams) et les tables Dataverse, dessinées comme un plan technique.</desc>
+<title id="plan-title">Le CRM dans son SI</title><desc id="plan-desc">Schéma d'architecture : Dynamics 365 au centre, relié à Salesforce (migration), SAP (flux Talend), Eptica (reprise de l'historique), Teams (agent Copilot Studio), un robot RPA (API Dataverse) et Synapse · Power BI (Synapse Link).</desc>
 <defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="var(--plan-grid)"/></pattern>
-<marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="tip" d="M0 0 L8 4 L0 8 z"/></marker></defs>
+<marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="tip" d="M0 0 L8 4 L0 8 z"/></marker></defs>
 <rect class="grid-rect" x="0" y="0" width="520" height="430"/><rect class="frame" x="8" y="8" width="504" height="414"/>
-<text class="hdr" x="24" y="44">Sources</text><text class="hdr-sub" x="24" y="60">Salesforce, SAP, Eptica, Teams</text>
-<text class="hdr" x="316" y="44">Dataverse</text><text class="hdr-sub" x="316" y="60">tables cibles</text>
-<g class="row" style="--i:0"><rect class="box" x="24" y="76" width="180" height="30" rx="2"/><text class="lbl" x="32" y="89">Account</text><text class="sys" x="32" y="101">Salesforce</text><path class="link" d="M204 91 H312" marker-end="url(#tip)"/><rect class="box" x="316" y="76" width="180" height="30" rx="2"/><text class="lbl" x="324" y="95">account</text></g>
-<g class="row" style="--i:1"><rect class="box" x="24" y="114" width="180" height="30" rx="2"/><text class="lbl" x="32" y="127">Opportunity</text><text class="sys" x="32" y="139">Salesforce</text><path class="link" d="M204 129 H312" marker-end="url(#tip)"/><rect class="box" x="316" y="114" width="180" height="30" rx="2"/><text class="lbl" x="324" y="133">opportunity</text></g>
-<g class="row" style="--i:2"><rect class="box" x="24" y="152" width="180" height="30" rx="2"/><text class="lbl" x="32" y="165">Case</text><text class="sys" x="32" y="177">Salesforce</text><path class="link" d="M204 167 H312" marker-end="url(#tip)"/><rect class="box" x="316" y="152" width="180" height="30" rx="2"/><text class="lbl" x="324" y="171">incident</text></g>
-<g class="row" style="--i:3"><rect class="box" x="24" y="190" width="180" height="30" rx="2"/><text class="lbl" x="32" y="203">Apex Trigger</text><text class="sys" x="32" y="215">Salesforce</text><path class="link" d="M204 205 H312" marker-end="url(#tip)"/><rect class="box" x="316" y="190" width="180" height="30" rx="2"/><text class="lbl" x="324" y="209">plugin C#</text></g>
-<g class="row" style="--i:4"><rect class="box" x="24" y="228" width="180" height="30" rx="2"/><text class="lbl" x="32" y="241">Client · Article</text><text class="sys" x="32" y="253">SAP via Talend</text><path class="link" d="M204 243 H312" marker-end="url(#tip)"/><rect class="box" x="316" y="228" width="180" height="30" rx="2"/><text class="lbl" x="324" y="247">account · product</text></g>
-<g class="row" style="--i:5"><rect class="box" x="24" y="266" width="180" height="30" rx="2"/><text class="lbl" x="32" y="279">E-mails XML · EML</text><text class="sys" x="32" y="291">Eptica</text><path class="link" d="M204 281 H312" marker-end="url(#tip)"/><rect class="box" x="316" y="266" width="180" height="30" rx="2"/><text class="lbl" x="324" y="285">email · incident</text></g>
-<g class="row" style="--i:6"><rect class="box" x="24" y="304" width="180" height="30" rx="2"/><text class="lbl" x="32" y="317">Compte rendu dicté</text><text class="sys" x="32" y="329">Agent Copilot · Teams</text><path class="link" d="M204 319 H312" marker-end="url(#tip)"/><rect class="box" x="316" y="304" width="180" height="30" rx="2"/><text class="lbl" x="324" y="323">appointment</text></g>
-<g class="row" style="--i:7"><rect class="box" x="24" y="342" width="180" height="30" rx="2"/><text class="lbl" x="32" y="355">Commande · e-mail</text><text class="sys" x="32" y="367">Robot RPA</text><path class="link" d="M204 357 H312" marker-end="url(#tip)"/><rect class="box" x="316" y="342" width="180" height="30" rx="2"/><text class="lbl" x="324" y="361">commande</text></g>
+<text class="hdr" x="24" y="44">Le CRM dans son SI</text><text class="hdr-sub" x="24" y="60">migration, interfaces, données, agents</text>
+<g class="row" style="--i:0"><path class="link" pathLength="100" d="M174 106.0 C184.0 106.0 184.0 182 194 182" marker-end="url(#tip)"/><rect class="box" x="24" y="84" width="150" height="44" rx="3"/><text class="lbl" x="34" y="103">Salesforce</text><text class="sys" x="34" y="118">migration multi-orgs</text></g>
+<g class="row" style="--i:1"><path class="link" pathLength="100" d="M174 218.0 C184.0 218.0 184.0 220.0 194 220.0" marker-end="url(#tip)"/><rect class="box" x="24" y="196" width="150" height="44" rx="3"/><text class="lbl" x="34" y="215">SAP</text><text class="sys" x="34" y="230">flux Talend · AWS</text></g>
+<g class="row" style="--i:2"><path class="link" pathLength="100" d="M174 330.0 C184.0 330.0 184.0 258 194 258" marker-end="url(#tip)"/><rect class="box" x="24" y="308" width="150" height="44" rx="3"/><text class="lbl" x="34" y="327">Eptica (Odigo)</text><text class="sys" x="34" y="342">reprise de l'historique</text></g>
+<g class="row" style="--i:3"><path class="link" pathLength="100" d="M346 106.0 C336.0 106.0 336.0 182 326 182" marker-start="url(#tip)" marker-end="url(#tip)"/><rect class="box" x="346" y="84" width="150" height="44" rx="3"/><text class="lbl" x="356" y="103">Teams</text><text class="sys" x="356" y="118">agent Copilot Studio</text></g>
+<g class="row" style="--i:4"><path class="link" pathLength="100" d="M346 218.0 C336.0 218.0 336.0 220.0 326 220.0" marker-end="url(#tip)"/><rect class="box" x="346" y="196" width="150" height="44" rx="3"/><text class="lbl" x="356" y="215">Robot RPA</text><text class="sys" x="356" y="230">API Dataverse</text></g>
+<g class="row" style="--i:5"><path class="link" pathLength="100" d="M346 330.0 C336.0 330.0 336.0 258 326 258" marker-start="url(#tip)"/><rect class="box" x="346" y="308" width="150" height="44" rx="3"/><text class="lbl" x="356" y="327">Synapse · Power BI</text><text class="sys" x="356" y="342">Synapse Link</text></g>
+<g class="core"><rect class="box core-box" x="194" y="160" width="132" height="120" rx="4"/><text class="core-t" x="260.0" y="202" text-anchor="middle">Dynamics 365</text><text class="sys" x="260.0" y="220" text-anchor="middle">Dataverse</text><text class="sys" x="260.0" y="236" text-anchor="middle">Sales · Service</text><text class="sys" x="260.0" y="252" text-anchor="middle">Entra ID · ALM</text></g>
 <line x1="24" y1="388" x2="496" y2="388" stroke="var(--plan-line)" stroke-width="1" opacity=".5"/><text class="tb-strong" x="24" y="406">PLAN CRM · SI</text><text class="tb" x="140" y="406">Rév. 2026</text><text class="tb" x="316" y="406">Dessiné par Z. Missoum</text><text class="tb" x="24" y="418">CRM, données, interfaces et agents, sans perte de service</text></svg>
     </div>
   </div>
