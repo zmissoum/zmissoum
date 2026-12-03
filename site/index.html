@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Zakaria Missoum, architecte CRM Salesforce et Dynamics 365 : migrations cross-platform grands comptes, agents IA Copilot Studio, éditeur de Colvio, Zeyleno et Cerulio.">
+<meta name="theme-color" content="#EFEEEA">
+<meta property="og:title" content="Zakaria Missoum — Architecte CRM Salesforce & Dynamics 365">
+<link rel="canonical" href="https://zakaria-missoum.com/">
+<meta property="og:url" content="https://zakaria-missoum.com/">
+<meta property="og:type" content="profile">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Zakaria Missoum", "jobTitle": "Architecte CRM Salesforce & Dynamics 365", "worksFor": {"@type": "Organization", "name": "ZKLOUD"}, "sameAs": ["https://www.linkedin.com/in/zakaria-missoum", "https://github.com/zmissoum", "https://www.malt.fr/profile/zakariamissoum", "https://www.salesforce.com/trailblazer/zakariamissoum"]}</script>
+<title>Zakaria Missoum</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: left-aligned page, 1120px measure, a light "paper" world in navy ink.
+   The single bold element is the hero plan: a Salesforce → Dataverse migration map
+   drawn in navy lines on white, like a technical drawing on paper. */
+:root {
+  color-scheme: light;     /* single light look, whatever the viewer's theme */
+  --paper: #EFEEEA;        /* page ground: warm light grey, neither white nor dark */
+  --surface: #FFFFFF;      /* plan sheet and cards, the only pure white */
+  --tint: #E6E7E2;         /* slightly deeper band for contact */
+  --ink: #0E2A47;          /* deep navy: text and drawing lines */
+  --ink-2: #4E6075;        /* secondary text */
+  --line: #D5D6D0;
+  --plan-line: #2E5C8E;    /* drawing strokes */
+  --plan-grid: rgba(46,92,142,.14);
+  --accent: #FFC53D;       /* signal yellow: the highlighter on the plan */
+  --accent-ink: #1B1400;
+  --sf: #00A1E0;           /* platform marks, used semantically only */
+  --d365: #3B7DDD;
+  --ok: #1E8E5A;           /* availability status */
+  --font: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --measure: 1120px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--font); font-size: 17px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { margin: 0; line-height: 1.1; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; }
+h2 { font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.35rem); }
+h3 { font-size: 1.2rem; letter-spacing: -0.005em; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+.wrap {
+  max-width: var(--measure); margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: var(--accent-ink); padding: 8px 12px; border-radius: 6px; z-index: 20; }
+.skip:focus { left: 16px; }
+
+/* Nav */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; flex-wrap: wrap; }
+.brand { font-weight: 700; text-decoration: none; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 10px; }
+.brand svg { width: 22px; height: 22px; }
+.nav ul { display: flex; gap: 22px; flex-wrap: wrap; }
+.nav li a { text-decoration: none; color: var(--ink-2); font-weight: 500; }
+.nav li a:hover { color: var(--ink); }
+
+/* Hero */
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding-block: clamp(44px, 6vw, 88px); }
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: .95rem; font-weight: 500; color: var(--ink-2); margin-bottom: 20px; }
+.status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 22%, transparent); }
+.hero h1 { font-size: clamp(2.1rem, 1.4rem + 2.9vw, 3.6rem); max-width: 18ch; }
+.hero .lead { margin-top: 20px; font-size: clamp(1.05rem, 1rem + .4vw, 1.2rem); max-width: 54ch; color: var(--ink-2); }
+.hero .lead strong { color: var(--ink); font-weight: 600; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 6px; font-weight: 600; text-decoration: none; border: 1.5px solid transparent; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { filter: brightness(1.04); }
+.btn.ghost { border-color: var(--line); color: var(--ink); background: var(--surface); }
+.btn.ghost:hover { border-color: var(--ink-2); }
+.btn svg { width: 16px; height: 16px; }
+.trust { margin-top: 30px; color: var(--ink-2); font-size: .95rem; max-width: 54ch; }
+.trust strong { color: var(--ink); font-weight: 600; }
+
+/* The plan (hero drawing) */
+.sheet { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 6px; }
+.plan { width: 100%; max-width: 100%; height: auto; display: block; }
+.plan .grid-rect { fill: url(#dots); }
+.plan .frame { fill: none; stroke: var(--plan-line); stroke-width: 1; opacity: .5; }
+.plan .hdr { fill: var(--ink); font-family: var(--font); font-weight: 700; font-size: 15px; }
+.plan .hdr-sub { fill: var(--ink-2); font-family: var(--font); font-size: 11px; }
+.plan .tb { fill: var(--ink-2); font-family: var(--mono); font-size: 9.5px; }
+.plan .tb-strong { fill: var(--ink); font-family: var(--mono); font-size: 9.5px; font-weight: 500; }
+.plan .box { fill: var(--surface); stroke: var(--plan-line); stroke-width: 1; }
+.plan .lbl { fill: var(--ink); font-family: var(--mono); font-size: 12px; }
+.plan .link { fill: none; stroke: var(--plan-line); stroke-width: 1.2; stroke-dasharray: 130; stroke-dashoffset: 0; }
+.plan .tip { fill: var(--plan-line); }
+.plan .row { cursor: default; }
+.plan .row:hover .box, .plan .row.on .box { stroke: var(--ink); stroke-width: 1.6; fill: color-mix(in srgb, var(--accent) 28%, var(--surface)); }
+.plan .row:hover .link, .plan .row.on .link { stroke: var(--ink); stroke-width: 1.8; }
+.plan .row:hover .tip, .plan .row.on .tip { fill: var(--ink); }
+.plan.draw .link { animation: draw 1.1s cubic-bezier(.4,0,.2,1) both; animation-delay: calc(var(--i) * 90ms + 250ms); }
+@keyframes draw { from { stroke-dashoffset: 130; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .plan.draw .link { animation: none; } }
+
+/* Sections */
+.section .wrap { padding-block: clamp(52px, 7vw, 96px); border-top: 1px solid var(--line); }
+.section-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px 48px; align-items: end; margin-bottom: clamp(30px, 4vw, 52px); }
+.section-head p { max-width: 58ch; font-size: 1.08rem; color: var(--ink-2); }
+
+/* Expertise */
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.col h3 { margin-bottom: 12px; }
+.col p { color: var(--ink-2); margin-bottom: 16px; }
+.col ul { display: grid; gap: 8px; }
+.col li { padding-left: 18px; position: relative; }
+.col li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 2px; background: var(--accent); }
+.mark { display: inline-flex; gap: 6px; margin-bottom: 14px; }
+.mark i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; }
+.mark .sf { background: var(--sf); } .mark .d { background: var(--d365); } .mark .ai { background: var(--accent); }
+
+/* Études de cas */
+.cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.case { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 26px 26px 24px; display: grid; gap: 14px; align-content: start; }
+.case .ctx { color: var(--ink-2); font-size: .92rem; font-weight: 500; }
+.case h3 { font-size: 1.22rem; }
+.case dl { margin: 0; display: grid; gap: 10px; }
+.case dt { font-weight: 600; font-size: .92rem; color: var(--ink-2); }
+.case dd { margin: 2px 0 0; }
+.case .res { border-top: 1px solid var(--line); padding-top: 14px; }
+.case .res dd { font-weight: 500; }
+
+/* Parcours */
+.timeline { display: grid; }
+.tl { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px 40px; padding-block: 24px; border-top: 1px solid var(--line); }
+.tl:last-child { border-bottom: 1px solid var(--line); }
+.tl time { font-variant-numeric: tabular-nums; color: var(--ink-2); font-weight: 500; padding-top: 3px; }
+.tl.now time { color: var(--ink); }
+.tl.now time::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: 1px; }
+.tl h3 { font-size: 1.15rem; }
+.tl .org { color: var(--ink-2); font-weight: 500; }
+.tl p { margin-top: 8px; max-width: 70ch; }
+
+/* Produits */
+.products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
+.prod { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; padding-block: 24px; border-top: 1px solid var(--line); align-content: start; }
+.prod .name { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+.prod .name a { text-decoration: none; }
+.prod .name a:hover { text-decoration: underline; }
+.prod .st { font-size: .9rem; color: var(--ink-2); white-space: nowrap; padding-top: 6px; }
+.prod .st.live { color: var(--ink); }
+.prod .st.live::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 7px; vertical-align: 1px; }
+.prod p { grid-column: 1 / -1; color: var(--ink-2); max-width: 46ch; }
+.prod .for { grid-column: 1 / -1; display: flex; gap: 6px; align-items: center; font-size: .9rem; color: var(--ink-2); }
+.prod .for i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.prod .for i.sf { background: var(--sf); } .prod .for i.d { background: var(--d365); }
+.more { margin-top: 26px; color: var(--ink-2); max-width: 70ch; }
+
+/* Certifications */
+.certs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.certs h3 { margin-bottom: 12px; }
+.certs ul { display: grid; gap: 6px; }
+.certs li { padding: 8px 0; border-top: 1px solid var(--line); }
+.verify { margin-top: 24px; color: var(--ink-2); }
+
+/* Contact */
+.contact { background: var(--tint); }
+.contact .wrap { padding-block: clamp(52px, 7vw, 96px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.contact h2 { max-width: 16ch; }
+.contact p { color: var(--ink-2); max-width: 48ch; margin-top: 16px; }
+.terms { display: grid; gap: 8px; margin-top: 22px; }
+.terms li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; }
+.terms li span:first-child { color: var(--ink-2); font-weight: 500; }
+.mail { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+.mail code { font-family: var(--mono); font-size: 1rem; background: var(--surface); border: 1px solid var(--line); padding: 10px 14px; border-radius: 6px; user-select: all; }
+.mail button { font: inherit; font-weight: 600; padding: 10px 16px; border-radius: 6px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+.mail button.done { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.links { display: grid; }
+.links a { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; text-decoration: none; padding: 14px 0; border-top: 1px solid var(--line); }
+.links a:last-child { border-bottom: 1px solid var(--line); }
+.links a:hover .u { text-decoration: underline; }
+.links .k { font-weight: 600; min-width: 90px; }
+.links .u { color: var(--ink-2); overflow-wrap: anywhere; }
+
+/* Footer, mentions légales */
+.foot { color: var(--ink-2); font-size: .92rem; }
+.foot .wrap { padding-block: 28px 36px; border-top: 1px solid var(--line); display: grid; gap: 18px; }
+.foot .row { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
+.foot details { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.foot summary { cursor: pointer; padding: 12px 16px; font-weight: 600; color: var(--ink); }
+.foot .legal { padding: 4px 16px 16px; display: grid; gap: 14px; max-width: 76ch; }
+.foot .legal h3 { font-size: 1rem; }
+.foot .legal dl { margin: 0; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 6px 14px; }
+.foot .legal dt { font-weight: 500; } .foot .legal dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.todo { color: var(--ok); font-weight: 500; }
+
+@media (max-width: 880px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .hero h1 { max-width: none; }
+  .section-head, .cols, .cases, .products, .certs, .contact .wrap { grid-template-columns: 1fr; }
+  .tl { grid-template-columns: 1fr; gap: 4px; }
+  .foot .legal dl { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+
+<a class="skip" href="#top">Aller au contenu</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Zakaria Missoum, accueil">
+      <svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="8" height="8" rx="1.5" fill="var(--sf)"/><rect x="13" y="13" width="8" height="8" rx="1.5" fill="var(--d365)"/><path d="M9 5h4v4M13 5 9 9" stroke="var(--ink)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 17H9v-4" stroke="var(--ink)" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+      Zakaria Missoum
+    </a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#cas">Études de cas</a></li>
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="#produits">Produits</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="status">En mission chez TotalEnergies, disponible à partir de mi-2027</p>
+      <h1>Migrer, intégrer et faire vivre votre CRM, sans arrêter vos équipes.</h1>
+      <p class="lead"><strong>Zakaria Missoum, architecte CRM freelance Salesforce et Dynamics 365 depuis 2017.</strong> Lead technique de la migration Salesforce vers Dynamics 365 de TotalEnergies, je construis aussi les outils qui manquent aux deux écosystèmes : Colvio, Zeyleno, Cerulio, Epitropa et AgentWright.</p>
+      <div class="cta">
+        <a class="btn primary" href="#contact">Me contacter</a>
+        <a class="btn ghost" href="cv-zakaria-missoum.pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3-3M8 10 5 7M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>CV en PDF</a>
+      </div>
+      <p class="trust">Clients et partenaires de projet : <strong>TotalEnergies</strong>, <strong>Capgemini</strong>, Accenture, Microsoft. 7 certifications Salesforce dont 3 de niveau architecte, 3 certifications Copado.</p>
+    </div>
+
+    <div class="sheet">
+    <svg class="plan draw" viewBox="0 0 520 430" role="img" aria-labelledby="plan-title plan-desc">
+      <title id="plan-title">Plan de migration Salesforce vers Dataverse</title>
+      <desc id="plan-desc">Huit correspondances entre objets Salesforce et tables Dataverse, dessinées comme un plan technique.</desc>
+      <defs>
+        <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="1" fill="var(--plan-grid)"/>
+        </pattern>
+        <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+          <path class="tip" d="M0 0 L8 4 L0 8 z"/>
+        </marker>
+      </defs>
+      <rect class="grid-rect" x="0" y="0" width="520" height="430"/>
+      <rect class="frame" x="8" y="8" width="504" height="414"/>
+
+      <text class="hdr" x="24" y="44">Salesforce</text>
+      <text class="hdr-sub" x="24" y="60">objets source</text>
+      <text class="hdr" x="316" y="44">Dataverse</text>
+      <text class="hdr-sub" x="316" y="60">tables cibles</text>
+
+      <g class="row" style="--i:0"><rect class="box" x="24" y="76" width="180" height="26" rx="2"/><text class="lbl" x="34" y="93">Account</text><path class="link" d="M204 89 H312" marker-end="url(#tip)"/><rect class="box" x="316" y="76" width="180" height="26" rx="2"/><text class="lbl" x="326" y="93">account</text></g>
+      <g class="row" style="--i:1"><rect class="box" x="24" y="114" width="180" height="26" rx="2"/><text class="lbl" x="34" y="131">Contact</text><path class="link" d="M204 127 H312" marker-end="url(#tip)"/><rect class="box" x="316" y="114" width="180" height="26" rx="2"/><text class="lbl" x="326" y="131">contact</text></g>
+      <g class="row" style="--i:2"><rect class="box" x="24" y="152" width="180" height="26" rx="2"/><text class="lbl" x="34" y="169">Opportunity</text><path class="link" d="M204 165 H312" marker-end="url(#tip)"/><rect class="box" x="316" y="152" width="180" height="26" rx="2"/><text class="lbl" x="326" y="169">opportunity</text></g>
+      <g class="row" style="--i:3"><rect class="box" x="24" y="190" width="180" height="26" rx="2"/><text class="lbl" x="34" y="207">Case</text><path class="link" d="M204 203 H312" marker-end="url(#tip)"/><rect class="box" x="316" y="190" width="180" height="26" rx="2"/><text class="lbl" x="326" y="207">incident</text></g>
+      <g class="row" style="--i:4"><rect class="box" x="24" y="228" width="180" height="26" rx="2"/><text class="lbl" x="34" y="245">FeedItem (Chatter)</text><path class="link" d="M204 241 H312" marker-end="url(#tip)"/><rect class="box" x="316" y="228" width="180" height="26" rx="2"/><text class="lbl" x="326" y="245">post</text></g>
+      <g class="row" style="--i:5"><rect class="box" x="24" y="266" width="180" height="26" rx="2"/><text class="lbl" x="34" y="283">RecordType</text><path class="link" d="M204 279 H312" marker-end="url(#tip)"/><rect class="box" x="316" y="266" width="180" height="26" rx="2"/><text class="lbl" x="326" y="283">choice column</text></g>
+      <g class="row" style="--i:6"><rect class="box" x="24" y="304" width="180" height="26" rx="2"/><text class="lbl" x="34" y="321">Picklist</text><path class="link" d="M204 317 H312" marker-end="url(#tip)"/><rect class="box" x="316" y="304" width="180" height="26" rx="2"/><text class="lbl" x="326" y="321">option set</text></g>
+      <g class="row" style="--i:7"><rect class="box" x="24" y="342" width="180" height="26" rx="2"/><text class="lbl" x="34" y="359">Apex Trigger</text><path class="link" d="M204 355 H312" marker-end="url(#tip)"/><rect class="box" x="316" y="342" width="180" height="26" rx="2"/><text class="lbl" x="326" y="359">plugin C#</text></g>
+
+      <line x1="24" y1="388" x2="496" y2="388" stroke="var(--plan-line)" stroke-width="1" opacity=".5"/>
+      <text class="tb-strong" x="24" y="406">PLAN SF→D365</text>
+      <text class="tb" x="140" y="406">Rév. 2026</text>
+      <text class="tb" x="230" y="406">Échelle 1:1</text>
+      <text class="tb" x="316" y="406">Dessiné par Z. Missoum</text>
+      <text class="tb" x="24" y="418">Reprise de données, code et sécurité sans perte de service</text>
+    </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="expertise">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Ce que je fais</h2>
+      <p>Trois terrains : la migration, l'intégration dans le SI, les agents IA. Une même exigence : un CRM qui tient dans le SI qui l'entoure, et des équipes qui s'en servent le lendemain de la bascule.</p>
+    </div>
+    <div class="cols">
+      <div class="col">
+        <div class="mark" aria-hidden="true"><i class="sf"></i><i class="d"></i></div>
+        <h3>Migrer un CRM</h3>
+        <p>Salesforce vers Dynamics 365, ou l'inverse. De la rétro-ingénierie à la bascule par vagues, avec l'intégrateur et l'éditeur à la table.</p>
+        <ul>
+          <li>Export du data model, des données et des documents</li>
+          <li>Record Types, Business Process Flows, picklists, Chatter</li>
+          <li>Apex vers WebJobs Azure et plugins C#</li>
+          <li>Reprise de données multi-orgs, règles de rattachement et de doublons définies avec le métier, gestion des rejets</li>
+        </ul>
+      </div>
+      <div class="col">
+        <div class="mark" aria-hidden="true"><i class="d"></i><i class="sf"></i></div>
+        <h3>Architecturer le CRM dans le SI</h3>
+        <p>Le CRM n'est jamais seul : SAP, ETL, data lakes, Azure et AWS gravitent autour. Je tiens l'ensemble cohérent et performant.</p>
+        <ul>
+          <li>Intégrations SAP, Talend, DataStage, Synapse, Power BI</li>
+          <li>Contrats d'interface et API Dataverse ou Salesforce</li>
+          <li>Audits de performance, de dette technique, de sécurité</li>
+          <li>Coordination DSI, intégrateur, métiers, éditeur</li>
+        </ul>
+      </div>
+      <div class="col">
+        <div class="mark" aria-hidden="true"><i class="ai"></i><i class="d"></i></div>
+        <h3>Brancher des agents IA</h3>
+        <p>Des agents Copilot Studio qui lisent et écrivent dans Dynamics 365 sous l'identité de l'utilisateur, avec des écritures déterministes et validées.</p>
+        <ul>
+          <li>Agent CRM vocal dans Teams pour les équipes commerciales</li>
+          <li>Corpus d'instructions versionné, campagnes de tests</li>
+          <li>Revue sécurité, EU AI Act, ALM de l'agent</li>
+          <li>AgentWright : spécification d'agents CRM sur Dynamics 365</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cas">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Études de cas</h2>
+      <p>Trois projets récents, racontés de la même façon : le contexte, mon rôle, le résultat.</p>
+    </div>
+    <div class="cases">
+      <article class="case">
+        <div class="ctx">TotalEnergies, 2024 – 2026</div>
+        <h3>Migration Salesforce vers Dynamics 365</h3>
+        <dl>
+          <div><dt>Contexte</dt><dd>Écosystème Salesforce multi-orgs intégré à SAP, AWS et Azure, utilisé par quatre branches du groupe. Intégrateur Accenture, éditeur Microsoft.</dd></div>
+          <div><dt>Mon rôle</dt><dd>Lead technique : rétro-ingénierie, requêtes d'export, mapping et rejets, conversion du code Apex, pilotage de la migration ETL DataStage vers Talend, point de contact DSI, métiers, intégrateur, éditeur.</dd></div>
+          <div class="res"><dt>Résultat</dt><dd>Bascule réalisée en janvier 2026. Millions d'enregistrements repris, plus de 100 flux ETL migrés, quatre branches déployées par vagues.</dd></div>
+        </dl>
+      </article>
+      <article class="case">
+        <div class="ctx">TotalEnergies, 2026</div>
+        <h3>Agent CRM vocal dans Teams</h3>
+        <dl>
+          <div><dt>Contexte</dt><dd>Équipes commerciales terrain qui saisissent leurs comptes rendus de visite, opportunités et cas après coup, au détriment de la qualité du CRM.</dd></div>
+          <div><dt>Mon rôle</dt><dd>Architecture et construction de l'agent Copilot Studio, corpus d'instructions versionné, outils connecteur Dataverse, campagnes de tests, revue sécurité et escalades Microsoft.</dd></div>
+          <div class="res"><dt>Résultat</dt><dd>Agent déployé dans Teams, 79 tests de campagne, chaque écriture dans Dynamics 365 faite sous l'identité de l'utilisateur et après validation.</dd></div>
+        </dl>
+      </article>
+      <article class="case">
+        <div class="ctx">TotalEnergies, 2026</div>
+        <h3>Migration Eptica (Odigo) vers D365 Customer Service</h3>
+        <dl>
+          <div><dt>Contexte</dt><dd>Fin de service d'Eptica, la solution Odigo de gestion des e-mails clients. Historique à reprendre depuis des exports XML et EML, sans clé commune avec les comptes et contacts existants.</dd></div>
+          <div><dt>Mon rôle</dt><dd>Inventaire des champs, règles de rattachement aux comptes et contacts existants définies avec le métier, mapping, modèle de propriété et de visibilité, user stories pour l'intégrateur.</dd></div>
+          <div class="res"><dt>Résultat</dt><dd>Mapping et règles validés avec le métier, reprise de l'historique complet rattaché à l'existant selon ces règles. Bascule en cours.</dd></div>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="parcours">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Parcours</h2>
+      <p>Cinq ans chez Capgemini à construire sur Salesforce, puis cinq ans chez TotalEnergies à faire passer un groupe du CAC 40 d'une plateforme à l'autre.</p>
+    </div>
+    <div class="timeline">
+      <article class="tl now">
+        <time datetime="2026-01">2026 – aujourd'hui</time>
+        <div>
+          <h3>Architecte CRM Dynamics 365</h3>
+          <div class="org">TotalEnergies, freelance</div>
+          <p>Run post-migration et évolutions du CRM. Agent CRM vocal Copilot Studio déployé dans Teams, migration Eptica (solution Odigo) vers Dynamics 365 Customer Service, analyses d'impact de migrations SAP, contrats d'interface API et RPA, flux Talend et monitoring AWS, revue CSA Microsoft.</p>
+        </div>
+      </article>
+      <article class="tl">
+        <time datetime="2024-09">2024 – 2026</time>
+        <div>
+          <h3>Lead technique, migration Salesforce vers Dynamics 365</h3>
+          <div class="org">TotalEnergies, freelance</div>
+          <p>Migration d'un écosystème Salesforce multi-orgs vers Dynamics 365, intégré à SAP, AWS et Azure, avec Accenture et Microsoft. Millions d'enregistrements, quatre branches du groupe déployées par vagues, conversion du code Apex, pilotage de la migration ETL DataStage vers Talend (plus de 100 flux).</p>
+        </div>
+      </article>
+      <article class="tl">
+        <time datetime="2022-01">2022 – 2024</time>
+        <div>
+          <h3>Architecte Salesforce</h3>
+          <div class="org">TotalEnergies, freelance</div>
+          <p>Architectures Salesforce intégrées aux ERP, ETL, Azure et AWS. Design de features et POC, audits de qualité de données et de performance, développement Apex et LWC, ateliers avec les métiers et les partenaires SI.</p>
+        </div>
+      </article>
+      <article class="tl">
+        <time datetime="2020-01">2020 – 2022</time>
+        <div>
+          <h3>Architecte technique Salesforce</h3>
+          <div class="org">Capgemini</div>
+          <p>Conception et chiffrage de projets multi-cloud (Sales, Service, Marketing), POC Apex, Aura et LWC, architectures avec interfaces ERP, ETL, ESB et cross-org, webinars et ateliers techniques.</p>
+        </div>
+      </article>
+      <article class="tl">
+        <time datetime="2018-10">2018 – 2019</time>
+        <div>
+          <h3>Responsable technique Salesforce</h3>
+          <div class="org">Capgemini</div>
+          <p>Migration Lightning Experience d'une solution Sales Cloud, portail Experience Cloud, développement Apex, Aura et LWC, coaching de consultants juniors.</p>
+        </div>
+      </article>
+      <article class="tl">
+        <time datetime="2017-04">2017 – 2018</time>
+        <div>
+          <h3>Développeur Salesforce</h3>
+          <div class="org">Capgemini</div>
+          <p>Service Cloud avec email, téléphonie Genesys et chat. Apex, composants Aura, pages Visualforce, spécifications techniques.</p>
+        </div>
+      </article>
+      <article class="tl">
+        <time datetime="2015-09">2015 – 2017</time>
+        <div>
+          <h3>Master 2 Informatique</h3>
+          <div class="org">Université Paris Diderot</div>
+          <p>Ingénierie des algorithmes et des programmes.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="produits">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Produits et open source</h2>
+      <p>Les outils que j'aurais voulu avoir sur mes propres projets. Édités par ZKLOUD, ma société.</p>
+    </div>
+    <div class="products">
+      <article class="prod">
+        <div class="name"><a href="https://github.com/zmissoum/colvio">Colvio</a></div>
+        <div class="st live">Open source, Chrome Web Store</div>
+        <p>Extension Chrome pour Dynamics 365 et Dataverse : 24 modules pour explorer, requêter en SQL, FetchXML ou OData, charger, auditer et administrer un environnement, sans configuration : Health check, sécurité par colonne, lecture des règles métier, Web Resources, Script Console. Aucune donnée ne quitte le navigateur.</p>
+        <div class="for"><i class="d"></i>Dynamics 365</div>
+      </article>
+      <article class="prod">
+        <div class="name"><a href="https://zeyleno.com">Zeyleno</a></div>
+        <div class="st live">En production, pré-lancement</div>
+        <p>Audit et nettoyage d'orgs Salesforce : score de santé sur cinq axes, audits ciblés (sécurité, code, automatisations, licences, données), livrables en trois langues, nettoyage avec simulation et sauvegarde. Migration vers Dynamics 365 en validation.</p>
+        <div class="for"><i class="sf"></i><i class="d"></i>Salesforce, vers Dynamics 365</div>
+      </article>
+      <article class="prod">
+        <div class="name"><a href="https://cerulio.io">Cerulio</a></div>
+        <div class="st live">En production, pré-lancement</div>
+        <p>Audit et nettoyage d'environnements Dynamics 365 : 58 éléments audités, score sur douze dimensions, santé opérationnelle alignée sur le Health Check Microsoft, nettoyage en quinze catégories avec sauvegarde et restauration. Migration accompagnée vers Salesforce en validation.</p>
+        <div class="for"><i class="d"></i><i class="sf"></i>Dynamics 365, vers Salesforce</div>
+      </article>
+      <article class="prod">
+        <div class="name">Epitropa</div>
+        <div class="st">Prototype, en reprise</div>
+        <p>La délégation d'administration de Salesforce, pour Dynamics 365 : un délégué affecte licences, accès, business unit et rôles aux utilisateurs de son seul périmètre. Custom APIs C#, Microsoft Graph, application model-driven.</p>
+        <div class="for"><i class="d"></i>Dynamics 365</div>
+      </article>
+      <article class="prod">
+        <div class="name">AgentWright</div>
+        <div class="st">Testé en studio</div>
+        <p>Agent Copilot Studio qui conduit la spécification d'agents CRM sur Dynamics 365 : entretiens guidés, base de connaissances des tables standard, jeux d'évaluation prêts à importer.</p>
+        <div class="for"><i class="d"></i>Copilot Studio</div>
+      </article>
+      <article class="prod">
+        <div class="name"><a href="https://github.com/zmissoum/schelio">Schelio</a></div>
+        <div class="st">Open source</div>
+        <p>ERD interactif pour Salesforce : schéma du modèle de données, analyse d'impact des champs, exports Mermaid, PlantUML et PDF de spécification technique.</p>
+        <div class="for"><i class="sf"></i>Salesforce</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="certifications">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Certifications</h2>
+      <p>Sept certifications Salesforce dont trois de niveau architecte, et les trois certifications Copado.</p>
+    </div>
+    <div class="certs">
+      <div>
+        <h3>Salesforce, architecte</h3>
+        <ul>
+          <li>Application Architect</li>
+          <li>Data Architect</li>
+          <li>Sharing and Visibility Architect</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Salesforce, plateforme</h3>
+        <ul>
+          <li>Platform Developer I</li>
+          <li>Platform App Builder</li>
+          <li>Administrator</li>
+          <li>Associate</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Copado</h3>
+        <ul>
+          <li>Administrator</li>
+          <li>Developer</li>
+          <li>Consultant</li>
+        </ul>
+      </div>
+    </div>
+    <p class="verify">Les certifications Salesforce sont vérifiables sur <a href="https://www.salesforce.com/trailblazer/zakariamissoum">mon profil Trailblazer</a>. Formation : Master 2 Informatique, Université Paris Diderot (2017).</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Parlons de votre CRM.</h2>
+      <p>Migration, architecture, agent IA ou audit : écrivez-moi avec le contexte en trois lignes, je réponds sous 24 h.</p>
+      <ul class="terms">
+        <li><span>Disponibilité</span><span>En mission jusqu'à mi-2027, échanges ouverts dès maintenant pour la suite</span></li>
+        <li><span>Lieu</span><span>Île-de-France, sur site ou à distance, déplacements ponctuels en France</span></li>
+        <li><span>Tarif</span><span>Sur devis selon la mission ; TJM indicatif sur mon profil Malt</span></li>
+        <li><span>Langues</span><span>Français, anglais</span></li>
+      </ul>
+      <div class="mail">
+        <code id="mail">zakaria.missoum.pro@gmail.com</code>
+        <button type="button" id="copy">Copier l'adresse</button>
+      </div>
+    </div>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/zakaria-missoum"><span class="k">LinkedIn</span><span class="u">linkedin.com/in/zakaria-missoum</span></a>
+      <a href="https://www.malt.fr/profile/zakariamissoum"><span class="k">Malt</span><span class="u">malt.fr/profile/zakariamissoum</span></a>
+      <a href="https://github.com/zmissoum"><span class="k">GitHub</span><span class="u">github.com/zmissoum</span></a>
+      <a href="https://www.salesforce.com/trailblazer/zakariamissoum"><span class="k">Trailblazer</span><span class="u">salesforce.com/trailblazer/zakariamissoum</span></a>
+      <a href="cv-zakaria-missoum.pdf"><span class="k">CV</span><span class="u">cv-zakaria-missoum.pdf, 2 pages</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="mentions">
+  <div class="wrap">
+    <div class="row">
+      <span>ZKLOUD, SASU, Bezons (Île-de-France)</span>
+      <span>Site sans cookie ni traceur. Mis à jour en décembre 2026.</span>
+    </div>
+    <details>
+      <summary>Mentions légales et confidentialité</summary>
+      <div class="legal">
+        <div>
+          <h3>Éditeur du site</h3>
+          <dl>
+            <dt>Dénomination</dt><dd>ZKLOUD, société par actions simplifiée unipersonnelle</dd>
+            <dt>Capital social</dt><dd><span class="todo">[à compléter] €</span></dd>
+            <dt>Siège social</dt><dd><span class="todo">[adresse du siège, à compléter]</span>, 95870 Bezons</dd>
+            <dt>Immatriculation</dt><dd>RCS Pontoise, SIREN <span class="todo">[à compléter]</span></dd>
+            <dt>TVA intracommunautaire</dt><dd><span class="todo">[FR… à compléter, ou « non assujettie »]</span></dd>
+            <dt>Directeur de la publication</dt><dd>Zakaria Missoum, président</dd>
+            <dt>Contact</dt><dd>zakaria.missoum.pro@gmail.com</dd>
+          </dl>
+        </div>
+        <div>
+          <h3>Hébergeur</h3>
+          <dl>
+            <dt>Société</dt><dd><span class="todo">[Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA — à confirmer selon l'hébergeur choisi]</span></dd>
+          </dl>
+        </div>
+        <div>
+          <h3>Données personnelles</h3>
+          <p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. Il ne collecte aucune donnée personnelle. Les e-mails que vous m'adressez sont utilisés uniquement pour vous répondre et ne sont transmis à personne ; vous pouvez en demander la suppression à l'adresse ci-dessus.</p>
+        </div>
+        <div>
+          <h3>Marques</h3>
+          <p>Salesforce, Dynamics 365, Copado et les autres marques citées appartiennent à leurs propriétaires respectifs ; elles sont mentionnées pour décrire des compétences et des réalisations, sans affiliation.</p>
+        </div>
+      </div>
+    </details>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy');
+  var mail = document.getElementById('mail');
+  if (btn && mail) {
+    btn.addEventListener('click', function () {
+      var text = mail.textContent;
+      function done() { btn.textContent = 'Adresse copiée'; btn.classList.add('done'); setTimeout(function () { btn.textContent = "Copier l'adresse"; btn.classList.remove('done'); }, 2200); }
+      function fallback() {
+        var r = document.createRange(); r.selectNodeContents(mail);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = 'Sélectionnez et copiez'; }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+    });
+  }
+  var plan = document.querySelector('.plan');
+  if (plan) {
+    var rows = plan.querySelectorAll('.row');
+    rows.forEach(function (row) {
+      row.addEventListener('mouseenter', function () { rows.forEach(function (r) { r.classList.remove('on'); }); row.classList.add('on'); });
+      row.addEventListener('mouseleave', function () { row.classList.remove('on'); });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
