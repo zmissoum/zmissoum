@@ -19,7 +19,7 @@ Freelance through ZKLOUD · Île-de-France, France · 🌐 [zakaria-missoum.com]
 | [**Zeyleno**](https://zeyleno.com) | Audit and cleanup of Salesforce orgs: 5-axis health score, targeted audits (security, code, automation, licences, data), deliverables in three languages, cleanup with simulation and backup. Migration to Dynamics 365 in validation. | In production, pre-launch |
 | [**Cerulio**](https://cerulio.io) | Audit and cleanup of Dynamics 365 environments: 58 audited elements, 12-dimension score, operational health aligned with the Microsoft Health Check, cleanup in 15 categories with backup and restore. Assisted migration to Salesforce in validation. | In production, pre-launch |
 | **Epitropa** | Salesforce-style delegated administration for Dynamics 365: a delegate assigns licences, access, business unit and roles within their own scope only. | Prototype, being reworked |
-| **Agentwright** | The agent builder for Dynamics 365: from a concrete business need, it delivers every component needed to build a Copilot Studio agent for CRM users — global instructions, skills, tool descriptions, evaluation sets and installation steps. | Tested in the studio |
+| **AgentWright** | The agent builder for Dynamics 365: from a concrete business need, it delivers every component needed to build a Copilot Studio agent for CRM users — global instructions, skills, tool descriptions, evaluation sets and installation steps. | Tested in the studio |
 | [**Schelio**](https://github.com/zmissoum/schelio) | Interactive ERD for Salesforce: data model diagram, field impact analysis, Mermaid / PlantUML / PDF exports. | Open source |
 
 ## Stack
