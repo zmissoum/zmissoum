@@ -469,13 +469,13 @@ def page(t, rows):
   <div class="wrap">
     <div class="section-head"><h2>{t["award_h"]}</h2><p>{t["award_p"]}</p></div>
     <div class="award">
-      <a href="/img/certificat-ms-innovation-awards-2026.jpg"><img src="/img/certificat-ms-innovation-awards-2026-mini.jpg" alt="{t["award_alt"]}" width="720" height="496"></a>
+      <a href="/img/certificat-ms-innovation-awards-2026-scan.jpg"><img src="/img/certificat-ms-innovation-awards-2026-scan-mini.jpg" alt="{t["award_alt"]}" width="720" height="496"></a>
       <div>
         <span class="badge">TotalEnergies · 2026</span>
         <h3>{t["award_title"]}</h3>
         <p>{t["award_text"]}</p>
         <p class="when">{t["award_date"]}</p>
-        <a class="open" href="/img/certificat-ms-innovation-awards-2026.jpg">{t["award_open"]}</a>
+        <a class="open" href="/img/certificat-ms-innovation-awards-2026-scan.jpg">{t["award_open"]}</a>
       </div>
     </div>
     <div class="certs">{certs}</div>
