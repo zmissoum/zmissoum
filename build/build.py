@@ -381,8 +381,13 @@ def page(t, rows):
 <meta property="og:title" content="{t["title"]}">
 <meta property="og:description" content="{t["description"]}">
 <meta property="og:url" content="{BASE}{t["path"]}">
-<meta property="og:image" content="{BASE}/img/zakaria-missoum.jpg">
-<meta property="og:type" content="profile">
+<meta property="og:image" content="{BASE}/img/{"og-image.jpg" if t["lang"] == "fr" else "og-image-en.jpg"}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Zakaria Missoum, {"architecte CRM & Data" if t["lang"] == "fr" else "CRM & Data architect"}">
+<meta property="og:site_name" content="Zakaria Missoum">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
 <meta property="og:locale" content="{"fr_FR" if t["lang"] == "fr" else "en_GB"}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">

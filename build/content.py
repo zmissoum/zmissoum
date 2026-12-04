@@ -2,8 +2,8 @@
 
 FR = dict(
     lang="fr", path="/", other_path="/en/", other_label="EN", other_name="English version",
-    title="Zakaria Missoum — Architecte CRM Salesforce & Dynamics 365",
-    description="Zakaria Missoum, architecte CRM & Data Salesforce et Dynamics 365 : migrations grands comptes, interfaces du SI, agents Copilot pour les commerciaux. Éditeur de Colvio, Zeyleno et Cerulio.",
+    title="Zakaria Missoum — Architecte CRM & Data · Salesforce et Dynamics 365",
+    description="Zakaria Missoum, architecte CRM & Data Salesforce et Dynamics 365 : migrations grands comptes, interfaces du SI, agents Copilot pour les commerciaux. Éditeur de Colvio, Zeyleno, Cerulio, Delegeno et AgentWright.",
     skip="Aller au contenu",
     nav=[("expertise", "Expertise"), ("livrables", "Livrables"), ("cas", "Études de cas"), ("parcours", "Parcours"), ("produits", "Produits"), ("contact", "Contact")],
     nav_label="Sections",
@@ -121,8 +121,8 @@ FR = dict(
 
 EN = dict(
     lang="en", path="/en/", other_path="/", other_label="FR", other_name="Version française",
-    title="Zakaria Missoum — Salesforce & Dynamics 365 CRM Architect",
-    description="Zakaria Missoum, CRM & Data architect on Salesforce and Dynamics 365: enterprise migrations, system interfaces, Copilot agents for sales teams. Maker of Colvio, Zeyleno and Cerulio.",
+    title="Zakaria Missoum — CRM & Data Architect · Salesforce and Dynamics 365",
+    description="Zakaria Missoum, CRM & Data architect on Salesforce and Dynamics 365: enterprise migrations, system interfaces, Copilot agents for sales teams. Maker of Colvio, Zeyleno, Cerulio, Delegeno and AgentWright.",
     skip="Skip to content",
     nav=[("expertise", "Expertise"), ("livrables", "Deliverables"), ("cas", "Case studies"), ("parcours", "Experience"), ("produits", "Products"), ("contact", "Contact")],
     nav_label="Sections",
