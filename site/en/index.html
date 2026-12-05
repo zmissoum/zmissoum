@@ -25,9 +25,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Zakaria Missoum", "jobTitle": "CRM & Data Architect, Salesforce and Dynamics 365", "image": "https://zakaria-missoum.com/img/zakaria-missoum.jpg", "url": "https://zakaria-missoum.com/en/", "worksFor": {"@type": "Organization", "name": "ZKLOUD"}, "award": "M&S Innovation Awards 2026, TotalEnergies (Realization Challenge)", "sameAs": ["https://www.linkedin.com/in/zakaria-missoum", "https://github.com/zmissoum", "https://www.malt.fr/profile/zakariamissoum", "https://www.salesforce.com/trailblazer/zakariamissoum"]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="preload" href="/fonts/hanken-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hanken-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 :root {
   color-scheme: light;
@@ -41,6 +40,13 @@
   --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
   --measure: 1120px;
 }
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/hanken-grotesk-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/hanken-grotesk-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/hanken-grotesk-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/hanken-grotesk-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-style: italic; font-weight: 400; font-display: swap; src: url(/fonts/hanken-grotesk-latin-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2"); }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -246,6 +252,15 @@ ul { margin: 0; padding: 0; list-style: none; }
   .foot .legal dl { grid-template-columns: 1fr; }
   .nav ul { gap: 4px 14px; font-size: .95rem; }
 }
+@media (max-width: 600px) {
+  .hero .sheet { display: none; }
+  .nav .wrap { flex-wrap: nowrap; gap: 12px; }
+  .nav .brand { flex: none; font-size: 0; gap: 0; }
+  .nav nav { min-width: 0; flex: 1; }
+  .nav ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; padding-bottom: 2px; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .nav ul::-webkit-scrollbar { display: none; }
+  .nav li { flex: none; }
+}
 @media (max-width: 420px) {
   .id img { width: 64px; height: 64px; }
   .stats b { font-size: 1.45rem; }
@@ -298,7 +313,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 <section class="stats" aria-label="Key figures">
   <div class="wrap">
-    <ul><li><b>9 years</b><span>of CRM architecture, Salesforce then Dynamics 365</span></li><li><b>7</b><span>Salesforce certifications, 3 of them architect level</span></li><li><b>100+</b><span>ETL flows migrated during the TotalEnergies cutover</span></li><li><b>2026</b><span>award winner at the TotalEnergies M&amp;S Innovation Awards</span></li></ul>
+    <ul><li><b>9 years</b><span>in CRM, Salesforce then Dynamics 365</span></li><li><b>7</b><span>Salesforce certifications, 3 of them architect level</span></li><li><b>100+</b><span>ETL flows migrated during the TotalEnergies cutover</span></li><li><b>11 / 429</b><span>winning projects at the 2026 M&amp;S Innovation Awards, mine included</span></li></ul>
     <p class="with">With <strong>TotalEnergies, Capgemini, Accenture, Microsoft</strong></p>
   </div>
 </section>
@@ -336,7 +351,7 @@ ul { margin: 0; padding: 0; list-style: none; }
     <div class="section-head"><h2>Products and open source</h2><p>The tools I wish I had had on my own projects. Published by ZKLOUD, my company.</p>
       <div class="legend" aria-hidden="true"><span><i class="tag sf"></i>Salesforce</span><span><i class="tag d"></i>Dynamics 365</span><span><i class="tag ai"></i>Copilot Studio</span></div>
     </div>
-    <div class="products"><article class="prod"><div class="name"><span class="tile"><img src="/img/colvio.svg" alt="" width="28" height="28"></span><a href="https://getcolvio.com">Colvio</a></div><div class="st live">Free, open source, Chrome Web Store</div><p>Chrome extension for Dynamics 365 and Dataverse: 24 modules to explore, query in SQL, FetchXML or OData, load, audit and administer an environment, with no setup. Among them: Health Check, column-level security, business rules reader, Web Resources, Script Console. No data leaves the browser.</p><div class="for"><i class="tag d"></i>Dynamics 365</div></article><article class="prod"><div class="name"><span class="tile"><img src="/img/zeyleno.svg" alt="" width="28" height="28"></span><a href="https://zeyleno.com">Zeyleno</a></div><div class="st live">Live, pre-launch</div><p>Audit and cleanup of Salesforce orgs: five-axis health score, targeted audits (security, code, automation, licences, data), deliverables in three languages, cleanup with dry run and backup. Migration to Dynamics 365 in validation.</p><div class="for"><i class="tag sf"></i><i class="tag d"></i>Salesforce, to Dynamics 365</div></article><article class="prod"><div class="name"><span class="tile"><img src="/img/cerulio.svg" alt="" width="28" height="28"></span><a href="https://cerulio.io">Cerulio</a></div><div class="st live">Live, pre-launch</div><p>Audit and cleanup of Dynamics 365 environments: 58 audited elements, twelve-dimension score, operational health aligned with the Microsoft Health Check, cleanup in fifteen categories with backup and restore. Assisted migration to Salesforce in validation.</p><div class="for"><i class="tag d"></i><i class="tag sf"></i>Dynamics 365, to Salesforce</div></article><article class="prod"><div class="name"><span class="tile"><img src="/img/delegeno.svg" alt="" width="28" height="28"></span><a href="https://delegeno.com">Delegeno</a></div><div class="st live">Pre-launch, demo on request</div><p>Salesforce-style delegated administration for Dynamics 365: a delegate assigns licences, access, business unit and roles to the users of their own scope only. C# Custom APIs, Microsoft Graph, model-driven app.</p><div class="for"><i class="tag d"></i>Dynamics 365</div></article><article class="prod"><div class="name"><span class="tile"><img src="/img/agentwright.svg" alt="" width="28" height="28"></span>AgentWright</div><div class="st">Tested in the studio</div><p>The agent builder for Dynamics 365. From a concrete business need, it produces every component of a Copilot Studio agent for CRM users: global instructions, skills, tool descriptions, evaluation sets and installation steps.</p><div class="for"><i class="tag ai"></i>Copilot Studio</div></article><article class="prod"><div class="name"><span class="tile"><img src="/img/schelio.png" alt="" width="28" height="28"></span><a href="https://github.com/zmissoum/schelio">Schelio</a></div><div class="st live">Open source</div><p>Interactive ERD for Salesforce: data model diagram, field impact analysis, Mermaid, PlantUML and PDF technical specification exports.</p><div class="for"><i class="tag sf"></i>Salesforce</div></article></div>
+    <div class="products"><article class="prod"><div class="name"><span class="tile"><img src="/img/colvio.svg" alt="" width="28" height="28"></span><a href="https://getcolvio.com">Colvio</a></div><div class="st live">Free, open source, Chrome Web Store</div><p>Chrome extension for Dynamics 365 and Dataverse: 24 modules to explore, query in SQL, FetchXML or OData, load, audit and administer an environment, with no setup. Among them: Health Check, column-level security, business rules reader, Web Resources, Script Console. No data leaves the browser.</p><div class="for"><i class="tag d"></i>Dynamics 365</div></article><article class="prod"><div class="name"><span class="tile"><img src="/img/zeyleno.svg" alt="" width="28" height="28"></span><a href="https://zeyleno.com">Zeyleno</a></div><div class="st live">Live, pre-launch</div><p>Audit and cleanup of Salesforce orgs: five-axis health score, targeted audits (security, code, automation, licences, data), deliverables in three languages, cleanup with dry run and backup. Migration to Dynamics 365 in validation.</p><div class="for"><i class="tag sf"></i><i class="tag d"></i>Salesforce, to Dynamics 365</div></article><article class="prod"><div class="name"><span class="tile"><img src="/img/cerulio.svg" alt="" width="28" height="28"></span><a href="https://cerulio.io">Cerulio</a></div><div class="st live">Live, pre-launch</div><p>Audit and cleanup of Dynamics 365 environments: 58 audited elements, twelve-dimension score, operational health aligned with the Microsoft Health Check, cleanup in fifteen categories with backup and restore. Assisted migration to Salesforce in validation.</p><div class="for"><i class="tag d"></i><i class="tag sf"></i>Dynamics 365, to Salesforce</div></article><article class="prod"><div class="name"><span class="tile"><img src="/img/delegeno.svg" alt="" width="28" height="28"></span><a href="https://delegeno.com">Delegeno</a></div><div class="st live">30-day free trial</div><p>Salesforce-style delegated administration for Dynamics 365: a delegate assigns licences, access, business unit and roles to the users of their own scope only. A Dataverse solution installed in the customer's tenant, from €49 excl. VAT per month.</p><div class="for"><i class="tag d"></i>Dynamics 365</div></article><article class="prod"><div class="name"><span class="tile"><img src="/img/agentwright.svg" alt="" width="28" height="28"></span>AgentWright</div><div class="st">Tested in the studio</div><p>The agent builder for Dynamics 365. From a concrete business need, it produces every component of a Copilot Studio agent for CRM users: global instructions, skills, tool descriptions, evaluation sets and installation steps.</p><div class="for"><i class="tag ai"></i>Copilot Studio</div></article><article class="prod"><div class="name"><span class="tile"><img src="/img/schelio.png" alt="" width="28" height="28"></span><a href="https://github.com/zmissoum/schelio">Schelio</a></div><div class="st live">Open source</div><p>Interactive ERD for Salesforce: data model diagram, field impact analysis, Mermaid, PlantUML and PDF technical specification exports.</p><div class="for"><i class="tag sf"></i>Salesforce</div></article></div>
   </div>
 </section>
 
