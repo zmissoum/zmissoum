@@ -6,7 +6,7 @@
 <br clear="left">
 
 Enterprise CRM migrations, system interfaces and Copilot agents for sales teams.
-Freelance since 2017 through ZKLOUD · Île-de-France, France.
+Freelance since 2022, through ZKLOUD · Île-de-France, France.
 
 [![Website](https://img.shields.io/badge/site-zakaria--missoum.com-0B1B2E?style=flat-square)](https://zakaria-missoum.com)
 [![CV](https://img.shields.io/badge/CV-PDF-0EA5E9?style=flat-square)](https://zakaria-missoum.com/cv-zakaria-missoum.pdf)
@@ -23,7 +23,7 @@ Freelance since 2017 through ZKLOUD · Île-de-France, France.
 
 ## Award
 
-🏆 **Winner of the 2026 M&S Innovation Awards** (TotalEnergies, Realization Challenge) for the *SAS – SalsAgent Sales* project: Copilot Studio agents around Dynamics 365 that make sales teams' work easier.
+🏆 **Award winner, 2026 M&S Innovation Awards** (TotalEnergies, Realization Challenge), one of 11 winning projects out of 429, for the *SAS – SalsAgent Sales* project: Copilot Studio agents around Dynamics 365 that make sales teams' work easier.
 
 ## Products and open source
 
