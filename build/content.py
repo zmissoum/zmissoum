@@ -76,7 +76,7 @@ FR = dict(
     ],
     prod_h="Produits et open source", prod_p="Les outils que j'aurais voulu avoir sur mes propres projets. Édités par ZKLOUD, ma société.",
     products=[
-        ("colvio.svg", "Colvio", "https://github.com/zmissoum/colvio", "Open source, Chrome Web Store", True,
+        ("colvio.svg", "Colvio", "https://getcolvio.com/fr/", "Gratuit, open source, Chrome Web Store", True,
          "Extension Chrome pour Dynamics 365 et Dataverse : 24 modules pour explorer, requêter en SQL, FetchXML ou OData, charger, auditer et administrer un environnement, sans configuration. Parmi eux : Health Check, sécurité par colonne, lecture des règles métier, Web Resources, Script Console. Aucune donnée ne quitte le navigateur.", ["d"], "Dynamics 365"),
         ("zeyleno.svg", "Zeyleno", "https://zeyleno.com", "En production, pré-lancement", True,
          "Audit et nettoyage d'orgs Salesforce : score de santé sur cinq axes, audits ciblés (sécurité, code, automatisations, licences, données), livrables en trois langues, nettoyage avec simulation et sauvegarde. Migration vers Dynamics 365 en validation.", ["sf", "d"], "Salesforce, vers Dynamics 365"),
@@ -195,7 +195,7 @@ EN = dict(
     ],
     prod_h="Products and open source", prod_p="The tools I wish I had had on my own projects. Published by ZKLOUD, my company.",
     products=[
-        ("colvio.svg", "Colvio", "https://github.com/zmissoum/colvio", "Open source, Chrome Web Store", True,
+        ("colvio.svg", "Colvio", "https://getcolvio.com", "Free, open source, Chrome Web Store", True,
          "Chrome extension for Dynamics 365 and Dataverse: 24 modules to explore, query in SQL, FetchXML or OData, load, audit and administer an environment, with no setup. Among them: Health Check, column-level security, business rules reader, Web Resources, Script Console. No data leaves the browser.", ["d"], "Dynamics 365"),
         ("zeyleno.svg", "Zeyleno", "https://zeyleno.com", "Live, pre-launch", True,
          "Audit and cleanup of Salesforce orgs: five-axis health score, targeted audits (security, code, automation, licences, data), deliverables in three languages, cleanup with dry run and backup. Migration to Dynamics 365 in validation.", ["sf", "d"], "Salesforce, to Dynamics 365"),
